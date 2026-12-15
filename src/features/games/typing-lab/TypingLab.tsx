@@ -66,6 +66,7 @@ export function TypingLab() {
         ref={inputRef}
         value={input}
         onChange={(e) => handleInput(e.target.value)}
+        suppressHydrationWarning
         className="absolute inset-0 opacity-0 pointer-events-none w-full h-full resize-none"
         autoComplete="off"
         autoCapitalize="off"

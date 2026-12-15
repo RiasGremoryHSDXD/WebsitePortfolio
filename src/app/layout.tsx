@@ -1,14 +1,29 @@
 import type { Metadata } from 'next';
-import { Inter, Space_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { personal } from '@/content/personal';
-
 import { EasterEggProvider } from '@/components/layout/EasterEggProvider';
+import { MotionProvider } from '@/components/motion/MotionProvider';
+import { ScrollProgress } from '@/components/motion/ScrollProgress';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-const spaceMono = Space_Mono({ weight: ['400', '700'], subsets: ['latin'], variable: '--font-space-mono' });
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['600', '700', '800'],
+  variable: '--font-display',
+});
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-jetbrains-mono',
+});
 
 export const metadata: Metadata = {
   title: {
@@ -32,13 +47,16 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" data-scroll-behavior="smooth">
-      <body className={`${inter.variable} ${spaceMono.variable} font-sans bg-background text-foreground min-h-screen flex flex-col selection:bg-primary/30`}>
-        <Header />
-        <main className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <EasterEggProvider />
+      <body
+        className={`${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable} font-sans bg-background text-foreground min-h-screen flex flex-col selection:bg-primary/30`}
+      >
+        <MotionProvider>
+          <ScrollProgress />
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <EasterEggProvider />
+        </MotionProvider>
       </body>
     </html>
   );
