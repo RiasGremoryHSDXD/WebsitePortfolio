@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "generate:diagrams": "npx mmdc -i diagrams/portfolio.mmd -o public/images/diagrams/portfolio.svg && npx mmdc -i diagrams/serbisure.mmd -o public/images/diagrams/serbisure.svg && npx mmdc -i diagrams/vibeo.mmd -o public/images/diagrams/vibeo.svg && npx mmdc -i diagrams/ai-chat-manager.mmd -o public/images/diagrams/ai-chat-manager.svg",
+    "generate:resume": "node scripts/generate-resume-pdf.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

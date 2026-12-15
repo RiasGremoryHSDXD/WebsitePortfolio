@@ -7,8 +7,11 @@ export const metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div className="pt-16 max-w-6xl mx-auto px-6 py-20 md:py-28">
-      <ProjectsList />
+    <div className="relative pt-16 min-h-screen">
+      <div aria-hidden="true" className="absolute inset-x-0 top-0 h-[420px] hero-subtle-glow pointer-events-none" />
+      <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+        <ProjectsList />
+      </div>
     </div>
   );
 }
